@@ -58,25 +58,31 @@ body.astro-newsletter-popup-open{overflow:hidden}
 @media(max-width:750px){.astro-newsletter__grid{grid-template-columns:1fr}.astro-newsletter__title{margin:16px 0 22px}.astro-newsletter__embed{padding:12px}.astro-newsletter__frame{height:560px}.astro-newsletter__caption{margin-top:18px}}
 @media(prefers-reduced-motion:reduce){.astro-newsletter *, .astro-newsletter-popup *{scroll-behavior:auto!important}}
 </style><style>
-.voice-note{scroll-margin-top:110px;margin:clamp(22px,3vw,38px) auto 0;border-block:1px solid #d9cbc3;color:#352b27}
-.voice-note>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;padding:17px 0;font:400 clamp(23px,3vw,36px)/1.2 var(--serif,Georgia,serif);letter-spacing:-.04em}
-.voice-note>summary::-webkit-details-marker{display:none}
-.voice-note summary{cursor:pointer}
-.voice-note em,.note-action,.voice-note a{color:#8e4b3e}
-.note-action{display:flex;align-items:center;gap:8px;font:600 13px/1.2 var(--sans,Arial,sans-serif);letter-spacing:0}
-.note-action span:last-child{font:22px/1 Arial}
-.voice-note[open] .note-action span:last-child{transform:rotate(45deg)}
-.voice-note[open] .note-action span:first-child{display:none}
-.voice-note form{max-width:630px;margin:0 auto 28px;display:grid;gap:16px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
-.voice-note form>*{min-width:0;margin:0}
-.voice-note form>p:first-child{font-size:17px}
-.voice-note label:not([hidden]){display:grid;gap:6px;font-weight:500}
-.voice-note :is(textarea,select,input[type=text]){display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;line-height:1.4;font-family:inherit;font-size:16px;background:#fffdf9;color:#322723;border:1px solid #ab958a;border-radius:10px;padding:11px}
-.voice-note textarea{resize:vertical}
-.voice-note small,.voice-note form details,.voice-note label.note-check{font-size:13px;line-height:1.55}
-.voice-note label.note-check{grid-template-columns:18px 1fr;gap:9px}
-.voice-note input[type=checkbox]{accent-color:#8e4b3e;width:17px;height:17px;margin:2px 0}
-.voice-note button{justify-self:start}
+/* Gift Card in home */
+main section.mobile-home-gift{
+ background:#f7f4ef!important;
+ padding:clamp(24px,4vw,64px) 0 0!important;
+}
+main section.mobile-home-gift>.container.split{
+ background:#ead3ce;
+ border-radius:20px;
+ padding:clamp(32px,4.2vw,68px);
+ box-sizing:border-box;
+ align-items:center;
+ gap:clamp(28px,4vw,64px);
+}
+main section.mobile-home-gift .split>div:first-child>.eyebrow{color:#71382e!important}
+main section.mobile-home-gift .text-lead{color:#40302d!important}
+main section.mobile-home-gift .gift-preview{justify-self:center;max-width:100%;min-width:0}
+@media(min-width:641px) and (max-width:960px){
+ main section.mobile-home-gift>.container.split{grid-template-columns:1fr;justify-items:center;text-align:center}
+ main section.mobile-home-gift .gift-preview{text-align:left}
+}
+@media(max-width:640px){
+ main section.mobile-home-gift>.container.split{width:calc(100% - 32px)!important;padding:28px 20px!important;border-radius:16px!important;text-align:center}
+ main section.mobile-home-gift .h-medium{font-size:clamp(29px,8vw,35px)!important;text-wrap:balance}
+ main section.mobile-home-gift .button{max-width:100%;padding-inline:16px!important}
+}
 </style></head><body class=""><a class="skip-link" href="#contenuto">Vai al contenuto</a><header class="site-header"><div class="container nav-inner"><a class="brand" href="index.html" aria-label="AstroSonico, torna alla homepage"><img class="brand-logo" src="assets/img/astrosonico-logo.svg?v=20261022-logo-2" alt="AstroSonico" width="1839" height="750"></a><nav class="desktop-nav" aria-label="Navigazione principale"><a class="nav-link" href="index.html" aria-current="page">Home</a><a class="nav-link" href="sessioni.html">Sessioni individuali</a><a class="nav-link" href="astro-for-business.html">Astro for Business</a><a class="nav-link" href="gift-card.html">Gift Card</a><a class="nav-link" href="ritiri.html">Ritiri</a><a class="nav-link" href="eventi.html">Eventi</a></nav><a class="nav-cta desktop-cta" href="https://wa.me/393458156966" target="_blank" rel="noopener noreferrer" aria-label="Scrivimi su WhatsApp">Scrivimi <span class="mobile-action-glyph" aria-hidden="true">↗</span></a><details class="mobile-menu"><summary aria-label="Apri il menu di navigazione"><span class="menu-glyph" aria-hidden="true">☰</span><span>Menu</span></summary><nav class="mobile-nav" aria-label="Navigazione mobile"><a href="index.html" aria-current="page">Home</a><a href="sessioni.html">Sessioni individuali</a><a href="astro-for-business.html">Astro for Business</a><a href="gift-card.html">Gift Card</a><a href="ritiri.html">Ritiri</a><a href="eventi.html">Eventi</a><a class="nav-cta" href="https://wa.me/393458156966" target="_blank" rel="noopener noreferrer" aria-label="Scrivimi su WhatsApp">Scrivimi <span class="mobile-action-glyph" aria-hidden="true">↗</span></a></nav></details></div></header><main id="contenuto">
 <section class="hero"><div class="container hero-grid"><div class="hero-copy"><div class="hero-celestial-atlas" aria-hidden="true">
 <svg viewBox="0 0 460 112" xmlns="http://www.w3.org/2000/svg" focusable="false">
@@ -287,23 +293,6 @@ body.astro-newsletter-popup-open{overflow:hidden}
 <div class="voices-card-foot"><span>Recensione 08</span><button type="button" class="voices-more" data-voices-open="voices-full-home-8" aria-label="Leggi la recensione completa 8">Leggi tutto ↗</button></div>
 </article></div>
 
-<details id="lascia-una-recensione" class="voice-note">
-<summary><span>Mi piacerebbe <em>leggerti</em></span><span class="note-action"><span>Scrivi</span><span aria-hidden="true">＋</span></span></summary>
-<form data-astrosonico-form data-voice method="post" action="https://api.web3forms.com/submit">
-<p>Se abbiamo condiviso un incontro, una lettura o un intero percorso, mi piacerebbe sapere cosa porti con te.</p>
-<input type="hidden" name="access_key" value="77af482d-79da-42c2-94bb-4838f37233eb">
-<input type="hidden" name="from_name" value="AstroSonico · Le vostre voci">
-<input type="hidden" name="subject" value="AstroSonico | Nuova testimonianza">
-<input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
-<label>Le tue parole<textarea name="Testimonianza" rows="4" required maxlength="4000"></textarea></label>
-<label>Esperienza (facoltativa)<select name="Esperienza"><option value="">Scegli un’esperienza</option><option>Tema natale</option><option>Transiti</option><option>Tarocco di Marsiglia</option><option>AstroTarot</option><option>Sinastria</option><option>Percorso</option><option>Ritiro o evento</option><option>Astro for Business</option><option>Altro</option></select></label>
-<label>Posso pubblicare le tue parole su astrosonico.it?<select name="Pubblicazione"><option>No, solo per Francesca</option><option>Sì, in forma anonima</option><option>Sì, con la mia firma</option></select></label>
-<label hidden>Firma (nome e iniziale del cognome)<input type="text" name="Nome" maxlength="60" pattern=".*[^\s].*" disabled></label>
-<small>Leggerò personalmente il tuo messaggio. Nulla sarà pubblicato in automatico. Evita di includere dati sensibili o di altre persone.</small>
-<details><summary>Come uso i tuoi dati</summary><p>AstroSonico / Cibo Supersonico (P. IVA 03845070139) usa i dati con il tuo consenso per ricevere e leggere il messaggio e, solo se lo autorizzi, pubblicarlo sul sito nella modalità scelta. L’invio avviene tramite <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms</a>, anche con infrastrutture negli Stati Uniti. Per revocare il consenso, chiedere accesso, rettifica o cancellazione, scrivi a <a href="mailto:astrosonico.frasonica@gmail.com">astrosonico.frasonica@gmail.com</a>.</p></details>
-<label class="note-check"><input type="checkbox" name="Consenso al trattamento" value="Sì" required>Ho letto l’informativa e acconsento al trattamento dei dati per l’invio e la lettura del messaggio.</label>
-<button class="button button-primary" type="submit">Invia le tue parole</button>
-</form></details>
 <dialog class="voices-dialog" id="voices-full-home-elena-l" aria-labelledby="voices-full-home-elena-l-title"><div class="voices-dialog-content">
 <div class="voices-dialog-top"><div class="voices-dialog-meta"><span class="voices-avatar"><svg viewBox="0 0 80 80" aria-hidden="true" focusable="false"><circle cx="40" cy="40" r="40" fill="#F1E5DA"/><circle cx="40" cy="40" r="33" fill="none" stroke="#8E4B3E" stroke-width="1" opacity=".6"/><text x="40" y="48" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="400" fill="#8E4B3E">EL</text></svg></span><div><div class="voices-dialog-name">Elena L.</div><span class="voices-dialog-label">Tema Natale e Tarocchi · Recensione</span></div></div><button class="voices-close" type="button" data-voices-close aria-label="Chiudi la recensione">×</button></div>
 <h3 id="voices-full-home-elena-l-title">La testimonianza completa.</h3><div class="voices-full"><p>Con Francesca ho avuto il piacere di fare sia la carta natale che la lettura dei tarocchi ed è stata molto più di una semplice consulenza: un momento profondo di ascolto, riflessione e connessione, durante il quale mi sono sentita compresa e accompagnata con grande sensibilità, delicatezza e professionalità come mai prima.</p>
@@ -360,7 +349,7 @@ body.astro-newsletter-popup-open{overflow:hidden}
 <section class="section mobile-home-business"><div class="container"><div class="featured-wide featured-wide--business"><div class="content"><span class="eyebrow">Il percorso in evidenza · 2027</span><h2 class="h-large">Anche il tuo business ha un cielo.</h2><p>Un percorso annuale per imprenditrici, freelance e creative. Lettura della tua carta natale, sinastria con il business, transiti dell’attività, Tarocco di Marsiglia e pratiche di meditazione. Un anno per osservare con più attenzione il lavoro che stai costruendo.</p><div class="mini-stats"><div><strong>12</strong><small>mesi</small></div><div><strong>7</strong><small>incontri individuali</small></div><div><strong>6</strong><small>meditazioni e pratiche guidate</small></div><div><strong>2</strong><small>CIELI IN RELAZIONE</small></div></div><a class="button button-primary" href="astro-for-business.html">Conosci Astro for Business <span class="mobile-action-glyph" aria-hidden="true">↗</span></a></div><div class="image-side"><img src="assets/img/astro-business-featured.webp" loading="lazy" width="960" height="680" alt="Astrology for Business: Francesca, titolo del percorso e grafica astrologica dorata"></div></div></div></section>
 <section class="section-tight bg-sky desktop-founder-block"><div class="container split"><div class="portrait-frame portrait-frame--francesca"><img src="assets/img/francesca-chi-ti-accompagna.webp" alt="Francesca Fariello, ritratto fotografico in luce calda" loading="lazy" width="1638" height="2048" onerror="this.onerror=null;this.src='assets/img/ritratto-bn-occhiali-mini.webp'"></div><div><span class="eyebrow">Chi ti accompagna</span><h2 class="h-large">Sono Francesca.<br><em>Ma qui, FraSonica.</em></h2><p class="text-lead">Ho creato AstroSonico per dare spazio a una ricerca che attraversa la mia vita da anni: usare i simboli come strumenti per incontrarsi, interrogarsi e vivere con maggiore presenza.</p><p>Integro astrologia evolutiva, Tarocchi di Marsiglia, meditazione e pratiche di ascolto. Durante le sessioni parliamo in modo chiaro, anche quando i temi sono complessi. Non è necessario conoscere segni, pianeti o arcani.</p><a class="text-link mt-2" href="sessioni.html">Come possiamo lavorare insieme <span class="mobile-action-glyph" aria-hidden="true">↗</span></a></div></div></section>
 
-<section class="section-tight bg-blush mobile-home-gift"><div class="container split"><div><span class="eyebrow">Un regalo diverso</span><h2 class="h-medium">Regala uno spazio per ritrovarsi.</h2><p class="text-lead">Una Gift Card AstroSonico è un invito a fermarsi, farsi domande e dedicarsi un tempo di ascolto. Per chi ami. O per te.</p><div class="mobile-only-gift-illustration" role="img" aria-label="Illustrazione di una Gift Card AstroSonico con busta, stelle e mezzaluna">
+<section class="section-tight mobile-home-gift" aria-label="Gift Card AstroSonico"><div class="container split"><div><span class="eyebrow">Un regalo diverso</span><h2 class="h-medium">Regala uno spazio per ritrovarsi.</h2><p class="text-lead">Una Gift Card AstroSonico è un invito a fermarsi, farsi domande e dedicarsi un tempo di ascolto. Per chi ami. O per te.</p><div class="mobile-only-gift-illustration" role="img" aria-label="Illustrazione di una Gift Card AstroSonico con busta, stelle e mezzaluna">
 <svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
 <rect x="0" y="0" width="340" height="210" rx="20" fill="#F7F4EF"/>
 <circle cx="296" cy="39" r="33" fill="#D8D1C7"/>
@@ -471,7 +460,7 @@ body.astro-newsletter-popup-open{overflow:hidden}
   }
   function open(){
     if(shown||!popup.hidden||document.visibilityState!=='visible')return;
-    if(window.location.hash==='#newsletter'||document.querySelector('.voice-note[open]'))return;
+    if(window.location.hash==='#newsletter')return;
     if(target.getBoundingClientRect().top < window.innerHeight * .85)return;
     shown=true;
     priorFocus=document.activeElement;
@@ -499,18 +488,5 @@ body.astro-newsletter-popup-open{overflow:hidden}
   if(Date.now()-lastDismissal>7*24*60*60*1000){
     window.setTimeout(open,15000);
   }
-})();
-</script><script src="assets/js/forms.js?v=20261207-voci" defer></script>
-<script>
-(function(){
- const box=document.querySelector('.voice-note'), f=box.querySelector('form');
- function openNote(){if(location.hash==='#'+box.id)box.open=true}
- openNote(); window.addEventListener('hashchange',openNote);
- const signature=f.elements.Nome;
- function sync(){const signed=f.elements.Pubblicazione.selectedIndex===2;
- signature.disabled=!signed;signature.required=signed;signature.parentElement.hidden=!signed}
- f.elements.Pubblicazione.addEventListener('change',sync);
- window.addEventListener('pageshow',sync);sync();
- f.elements.Testimonianza.addEventListener('input',function(){this.setCustomValidity(this.value.trim()?'':'Scrivi le tue parole prima di inviare.')});
 })();
 </script></body></html>

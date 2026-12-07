@@ -38,10 +38,6 @@
         let result={};
         try{result=await response.json()}catch(_ignored){}
         if(!response.ok||result.success!==true)throw new Error('WEB3FORMS_'+response.status);
-        if(form.hasAttribute('data-voice')){
-          message('Grazie per avermi scritto. Le tue parole sono state inviate e le leggerò personalmente.','success');
-          form.reset();form.replaceWith(status);status.tabIndex=-1;status.focus();return;
-        }
         message('Richiesta inviata correttamente. Stiamo aprendo la pagina di conferma…','success');
         form.reset();
         const next=form.dataset.successUrl;
