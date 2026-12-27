@@ -589,45 +589,31 @@ main .afb-origin .afb-origin-head::after{
   main .afb-origin .afb-origin-art,main .afb-origin .afb-origin-head::after{transform:none!important}
 }
 
-/* Mobile scroll reveals. Timed entrance animations are deliberately visible
-   even after the touch scroll ends, rather than disappearing into the scroll. */
+/* Mobile: scroll-linked motion, not a timed entrance. Each element settles
+   as it reaches the centre of the viewport, regardless of swipe speed. */
 @media(max-width:750px) and (prefers-reduced-motion:no-preference){
-  main #la-tua-attivita .afb-origin-shell.origin-box-inview{
-    animation:origin-mobile-panel .78s cubic-bezier(.2,.72,.24,1) both!important;
+  main #la-tua-attivita.origin-scroll-ready .afb-origin-shell{
+    animation:none!important;
+    transform:translate3d(0,var(--card-shift,0px),0) scale(var(--card-scale,1))!important;
+    transform-origin:top center;
+    opacity:var(--card-opacity,1)!important;
   }
-  main #la-tua-attivita .afb-origin-title.origin-mobile-seen .afb-origin-word{
-    animation:origin-mobile-word .86s cubic-bezier(.16,.78,.26,1) calc(var(--origin-i,0)*38ms) both!important;
+  main #la-tua-attivita.origin-scroll-ready .afb-origin-word,
+  main #la-tua-attivita.origin-scroll-ready [data-origin-reveal]:not(.afb-origin-title),
+  main #la-tua-attivita.origin-scroll-ready .afb-origin-tagline{
+    animation:none!important;
+    transition:none!important;
+    transform:translate3d(0,var(--reveal-shift,0px),0)!important;
+    opacity:var(--reveal-opacity,1)!important;
   }
-  main #la-tua-attivita [data-origin-reveal]:not(.afb-origin-title).origin-mobile-seen{
-    animation:origin-mobile-copy .83s cubic-bezier(.18,.75,.22,1) both!important;
-  }
-  main #la-tua-attivita .afb-origin-link:focus-visible{
-    animation:none!important;opacity:1!important;transform:none!important;
+  main #la-tua-attivita.origin-scroll-ready .afb-origin-link:focus{
+    opacity:1!important;transform:none!important;
   }
   main #la-tua-attivita .afb-origin-art{width:85px;height:49px}
-  main #la-tua-attivita .afb-origin-shell.origin-box-inview .afb-origin-art{
-    animation:origin-mobile-orbit 1.8s cubic-bezier(.18,.7,.25,1) backwards!important;
-  }
   main #la-tua-attivita .afb-origin-head::after{
     width:320px;right:-170px;bottom:-165px;
     box-shadow:0 0 0 27px rgba(247,244,239,.45),0 0 0 58px rgba(142,75,62,.1);
     transform:translate3d(0,var(--origin-drift,0px),0) rotate(var(--origin-orbit,0deg));
-  }
-  @keyframes origin-mobile-panel{
-    from{transform:translate3d(0,32px,0) scale(.985);opacity:.68}
-    to{transform:translate3d(0,0,0) scale(1);opacity:1}
-  }
-  @keyframes origin-mobile-word{
-    0%{opacity:.04;transform:translate3d(0,.92em,0)}
-    100%{opacity:1;transform:translate3d(0,0,0)}
-  }
-  @keyframes origin-mobile-copy{
-    from{opacity:.08;transform:translate3d(0,36px,0)}
-    to{opacity:1;transform:translate3d(0,0,0)}
-  }
-  @keyframes origin-mobile-orbit{
-    from{opacity:.18;transform:rotate(-90deg) scale(.7)}
-    to{opacity:1;transform:rotate(var(--origin-orbit,0deg)) scale(1)}
   }
 }
 
@@ -1457,83 +1443,102 @@ body .footer .brand--footer .brand-logo{
 <script>
 (function(){
   var section=document.getElementById('la-tua-attivita');
-  if(!section||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var mobile=window.matchMedia('(max-width:750px)');
+  if(!section)return;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var narrow=window.matchMedia('(max-width:750px)');
   var shell=section.querySelector('.afb-origin-shell');
   var head=section.querySelector('.afb-origin-head');
   var targets=Array.prototype.slice.call(section.querySelectorAll('[data-origin-reveal]'));
-  var frame=0,mode=null,observer=null;
-  function clamp(n){return Math.max(0,Math.min(1,n))}
-  function visible(el,low,high){
-    var r=el.getBoundingClientRect();
-    var vh=window.visualViewport?window.visualViewport.height:window.innerHeight;
-    return r.top<vh*high&&r.bottom>vh*low;
+  var words=Array.prototype.slice.call(section.querySelectorAll('.afb-origin-word'));
+  var copy=targets.filter(function(e){return !e.classList.contains('afb-origin-title')});
+  var tagline=section.querySelector('.afb-origin-tagline');
+  if(tagline)copy.unshift(tagline);
+  var frame=0,mode=null,observer=null,diag=null;
+  var debug=/(?:[?&])motion-check=1(?:&|$)/.test(window.location.search);
+  if(debug){
+    diag=document.createElement('output');
+    diag.setAttribute('aria-hidden','true');
+    diag.style.cssText='position:fixed;bottom:10px;left:8px;z-index:99999;background:#111;color:#fff;padding:6px 9px;border-radius:4px;font:11px/1.35 monospace;pointer-events:none;max-width:90vw';
+    document.body.appendChild(diag);
   }
-  function armMobile(){
-    var vh=window.visualViewport?window.visualViewport.height:window.innerHeight;
-    var box=shell.getBoundingClientRect();
-    if(visible(head,0,.91))shell.classList.add('origin-box-inview');
-    else if(box.bottom<-60||box.top>vh+90)shell.classList.remove('origin-box-inview');
-    targets.forEach(function(el){
-      var r=el.getBoundingClientRect();
-      if(visible(el,.035,.9))el.classList.add('origin-mobile-seen');
-      else if(r.bottom<-65||r.top>vh+95)el.classList.remove('origin-mobile-seen');
-    });
+  function clamp(n){return Math.max(0,Math.min(1,n))}
+  function progress(top,vh,start,end){
+    return clamp((vh*start-top)/(vh*(start-end)));
+  }
+  function untransformedTop(el){
+    var y=0;
+    for(var node=el;node;node=node.offsetParent)y+=node.offsetTop||0;
+    return y-(window.pageYOffset||document.documentElement.scrollTop||0);
+  }
+  function reveal(el,p,travel){
+    el.style.setProperty('--reveal-shift',((1-p)*travel).toFixed(2)+'px');
+    el.style.setProperty('--reveal-opacity',(0.22+0.78*p).toFixed(3));
   }
   function update(){
     frame=0;
-    var isMobile=mobile.matches;
-    if(mode!==isMobile){
-      mode=isMobile;
+    var isMobile=narrow.matches, reduce=reduced.matches;
+    var vh=window.innerHeight||document.documentElement.clientHeight;
+    if(!vh)return;
+    var mobile=isMobile&&!reduce;
+    var nextMode=reduce?'reduce':mobile?'scroll':'desktop';
+    if(mode!==nextMode){
+      mode=nextMode;
       if(observer){observer.disconnect();observer=null;}
-      shell.classList.remove('origin-box-inview');
-      targets.forEach(function(el){
-        el.classList.remove('origin-mobile-seen');
-        if(isMobile)el.classList.remove('origin-inview');
-      });
-      if('IntersectionObserver' in window){
+      section.classList.toggle('origin-scroll-ready',mobile);
+      targets.forEach(function(el){el.classList.remove('origin-inview')});
+      if(mode==='desktop'&&'IntersectionObserver' in window){
         observer=new IntersectionObserver(function(entries){
           entries.forEach(function(entry){
-            if(isMobile){
-              if(entry.isIntersecting){
-                if(entry.target===head)shell.classList.add('origin-box-inview');
-                else entry.target.classList.add('origin-mobile-seen');
-              }
-            }else if(entry.isIntersecting){
+            if(entry.isIntersecting){
               entry.target.classList.add('origin-inview');
               observer.unobserve(entry.target);
             }
           });
-          if(isMobile)armMobile();
         },{threshold:.08,rootMargin:'0px 0px -9% 0px'});
         targets.forEach(function(el){observer.observe(el)});
-        if(isMobile)observer.observe(head);
       }
     }
-    var vh=window.visualViewport?window.visualViewport.height:window.innerHeight;
+    var cardTop=untransformedTop(shell), titleTop=untransformedTop(targets[0]);
+    var cardP=progress(cardTop,vh,1.04,.38);
+    var titleP=progress(titleTop,vh,.97,.43);
+    if(diag)diag.textContent='Motion '+mode+' | '+window.innerWidth+'×'+vh+' | card '+cardP.toFixed(2)+' | text '+titleP.toFixed(2)+' | scroll '+Math.round(window.pageYOffset||0);
+    if(reduce)return;
     var r=section.getBoundingClientRect();
-    if(r.bottom<-180||r.top>vh+180){
-      if(isMobile)armMobile();
-      return;
+    if(r.bottom<-200||r.top>vh+200)return;
+    var headTop=untransformedTop(head);
+    var p=clamp((vh-headTop)/(vh+head.offsetHeight));
+    section.style.setProperty('--origin-orbit',(-52+200*p).toFixed(2)+'deg');
+    section.style.setProperty('--origin-drift',(-38+118*p).toFixed(2)+'px');
+    if(mobile){
+      shell.style.setProperty('--card-shift',((1-cardP)*52).toFixed(2)+'px');
+      shell.style.setProperty('--card-scale',(.96+.04*cardP).toFixed(4));
+      shell.style.setProperty('--card-opacity',(.66+.34*cardP).toFixed(3));
+      words.forEach(function(el,i){
+        var wordP=progress(untransformedTop(el),vh,.99-(i%3)*.035,.42-(i%3)*.035);
+        reveal(el,wordP,68);
+      });
+      copy.forEach(function(el){reveal(el,progress(untransformedTop(el),vh,.97,.45),48)});
+    }else if(!observer){
+      targets.forEach(function(el){
+        var top=untransformedTop(el);
+        if(top<vh*.91&&top+el.offsetHeight>0)el.classList.add('origin-inview');
+      });
     }
-    var hero=head.getBoundingClientRect();
-    var p=clamp((vh-hero.top)/(vh+hero.height));
-    section.style.setProperty('--origin-orbit',(-38+158*p).toFixed(2)+'deg');
-    section.style.setProperty('--origin-drift',(-36+108*p).toFixed(2)+'px');
-    if(isMobile)armMobile();
-    else if(!observer)targets.forEach(function(el){if(visible(el,.02,.94))el.classList.add('origin-inview')});
   }
-  function schedule(){if(!frame)frame=requestAnimationFrame(update)}
+  function schedule(){if(!frame)frame=window.requestAnimationFrame(update)}
   window.addEventListener('scroll',schedule,{passive:true});
-  document.addEventListener('scroll',schedule,{passive:true,capture:true});
-  window.addEventListener('touchmove',schedule,{passive:true});
   window.addEventListener('resize',schedule,{passive:true});
+  document.addEventListener('scroll',schedule,{passive:true,capture:true});
+  document.addEventListener('touchmove',schedule,{passive:true});
   window.addEventListener('pageshow',schedule,{passive:true});
-  window.addEventListener('load',schedule,{once:true});
+  window.addEventListener('load',schedule);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(schedule);
   if(window.visualViewport){
     window.visualViewport.addEventListener('resize',schedule,{passive:true});
     window.visualViewport.addEventListener('scroll',schedule,{passive:true});
   }
+  if(reduced.addEventListener)reduced.addEventListener('change',schedule);
+  else if(reduced.addListener)reduced.addListener(schedule);
   schedule();
 })();
 </script>
