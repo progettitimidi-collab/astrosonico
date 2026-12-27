@@ -589,6 +589,30 @@ main .afb-origin .afb-origin-head::after{
   main .afb-origin .afb-origin-art,main .afb-origin .afb-origin-head::after{transform:none!important}
 }
 
+/* Mobile: motion follows the scroll position itself (including iOS Safari).
+   No animation is required to read the content; reduced motion remains static. */
+@media(max-width:750px) and (prefers-reduced-motion:no-preference){
+  main .afb-origin.origin-scroll-active .afb-origin-word,
+  main .afb-origin.origin-scroll-active [data-origin-reveal]:not(.afb-origin-title){
+    animation:none!important;
+    opacity:var(--origin-opacity,1)!important;
+    transform:translate3d(0,var(--origin-y,0px),0)!important;
+  }
+  main .afb-origin.origin-scroll-active .afb-origin-title strong{
+    background:linear-gradient(#F7F4EF,#F7F4EF) left 75% / var(--origin-highlight,100%) 90% no-repeat;
+  }
+  main .afb-origin.origin-scroll-active .afb-origin-head::after{
+    transform:translate3d(0,var(--origin-drift,0px),0) rotate(var(--origin-orbit,0deg));
+  }
+  main .afb-origin .afb-origin-art{width:85px;height:49px}
+  main .afb-origin .afb-origin-head::after{
+    width:320px;right:-170px;bottom:-165px;
+    box-shadow:0 0 0 27px rgba(247,244,239,.45),0 0 0 58px rgba(142,75,62,.1);
+  }
+  main .afb-origin.origin-scroll-active .afb-origin-link:focus-visible{
+    opacity:1!important;transform:none!important;
+  }
+}
 /* Astro for Business: high-contrast historical manifesto; all viewport widths. */
 main .afb-history .afb-manifesto{
   background:#111111!important;
@@ -1415,33 +1439,70 @@ body .footer .brand--footer .brand-logo{
 <script>
 (function(){
   var section=document.getElementById('la-tua-attivita');
-  if(!section||!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var reveal=new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if(entry.isIntersecting){
-        entry.target.classList.add('origin-inview');
-        reveal.unobserve(entry.target);
-      }
-    });
-  },{threshold:.12});
-  section.querySelectorAll('[data-origin-reveal]').forEach(function(el){reveal.observe(el);});
-  var active=false, frame=0;
-  function paint(){
+  if(!section||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var mobile=window.matchMedia('(max-width:750px)');
+  var revealEls=Array.prototype.slice.call(section.querySelectorAll('[data-origin-reveal]'));
+  var words=Array.prototype.slice.call(section.querySelectorAll('.afb-origin-word'));
+  var copy=revealEls.filter(function(el){return !el.classList.contains('afb-origin-title');});
+  var heading=section.querySelector('.afb-origin-head');
+  var frame=0, wasMobile=null, io=null, shifts=new WeakMap();
+  function limit(n){return Math.max(0,Math.min(1,n))}
+  function update(){
     frame=0;
-    if(!active)return;
-    var box=section.getBoundingClientRect(), vh=window.innerHeight;
-    var p=Math.max(0,Math.min(1,(vh-box.top)/(vh+box.height)));
-    section.style.setProperty('--origin-orbit',(-22+64*p).toFixed(2)+'deg');
-    section.style.setProperty('--origin-drift',(-16+32*p).toFixed(2)+'px');
+    var isMobile=mobile.matches;
+    if(wasMobile!==isMobile){
+      wasMobile=isMobile;
+      section.classList.toggle('origin-scroll-active',isMobile);
+      if(io){io.disconnect();io=null}
+      if(!isMobile&&'IntersectionObserver' in window){
+        io=new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if(entry.isIntersecting){
+              entry.target.classList.add('origin-inview');
+              io.unobserve(entry.target);
+            }
+          });
+        },{threshold:.12});
+        revealEls.forEach(function(el){io.observe(el)});
+      }
+      words.concat(copy).forEach(function(el){
+        el.style.removeProperty('--origin-y');
+        el.style.removeProperty('--origin-opacity');
+        el.style.removeProperty('--origin-highlight');
+        shifts.delete(el);
+        if(isMobile)el.classList.remove('origin-inview');
+      });
+    }
+    var vh=window.visualViewport?window.visualViewport.height:window.innerHeight;
+    var box=section.getBoundingClientRect();
+    if(box.bottom<-180||box.top>vh+180)return;
+    var hero=heading.getBoundingClientRect();
+    var p=limit((vh-hero.top)/(vh+hero.height));
+    section.style.setProperty('--origin-orbit',(-38+158*p).toFixed(2)+'deg');
+    section.style.setProperty('--origin-drift',(-36+108*p).toFixed(2)+'px');
+    if(!isMobile)return;
+    var visible=words.concat(copy).map(function(el){
+      var y=el.getBoundingClientRect().top-(shifts.get(el)||0);
+      var k=limit((vh*.97-y)/(vh*.31));
+      var eased=1-Math.pow(1-k,2);
+      return {el:el,progress:eased,y:(1-eased)*(words.indexOf(el)>=0?28:20)};
+    });
+    visible.forEach(function(step){
+      shifts.set(step.el,step.y);
+      step.el.style.setProperty('--origin-y',step.y.toFixed(2)+'px');
+      step.el.style.setProperty('--origin-opacity',(.22+.78*step.progress).toFixed(3));
+      step.el.style.setProperty('--origin-highlight',(100*step.progress).toFixed(1)+'%');
+    });
   }
-  function schedule(){if(active&&!frame)frame=requestAnimationFrame(paint);}
-  var orbit=new IntersectionObserver(function(entries){
-    active=entries.some(function(e){return e.isIntersecting;});
-    if(active)schedule();
-  });
-  orbit.observe(section);
+  function schedule(){if(!frame)frame=requestAnimationFrame(update)}
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',schedule,{passive:true});
+  window.addEventListener('pageshow',schedule,{passive:true});
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize',schedule,{passive:true});
+    window.visualViewport.addEventListener('scroll',schedule,{passive:true});
+  }
+  schedule();
 })();
 </script>
 <section class="afb-section afb-history" id="storia-e-origini"><div class="container">
