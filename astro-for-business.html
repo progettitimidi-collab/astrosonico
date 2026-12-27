@@ -373,169 +373,173 @@ main .afb-fit .afb-fit-list li strong{color:#111111;font-weight:700}
   main .afb-fit .afb-fit-list li strong{display:block;color:#111111}
 }
 
-/* Astro for Business · rose-antique editorial interlude for future founders.
-   Full-width band (not a card); decorative circle is CSS-only and non-interactive. */
-main .afb-early-stage {
+/* Astro for Business · Origine, an editorial invitation distinct from the annual path. */
+main #la-tua-attivita.afb-origin{
+  background:#EAE3DA;
+  padding:clamp(38px,6vw,90px) 0;
+  color:#221A1B;
+}
+main .afb-origin .afb-origin-shell{
+  width:min(calc(100% - 64px),1190px);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  border:1px solid #6B3C38;
+  border-radius:4px 44px 4px 4px;
+  overflow:hidden;
+  background:#F8F5F0;
+}
+main .afb-origin .afb-origin-head{
   position:relative;
   isolation:isolate;
-  overflow:hidden;
-  padding:clamp(53px,6.3vw,96px) 0;
-  background:#D8B6B0;
-  color:#111111;
+  background:#452724;
+  color:#FBF7F1;
+  padding:clamp(30px,4vw,62px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:clamp(20px,3vw,34px);
 }
-main .afb-early-stage::before{
+main .afb-origin .afb-origin-head::before{
   content:"";
   position:absolute;
   z-index:-1;
+  inset:0;
   pointer-events:none;
-  width:clamp(290px,43vw,600px);
-  aspect-ratio:1;
-  top:-38%;
-  right:-12%;
-  border:1px solid rgba(85,46,43,.25);
-  border-radius:50%;
-  transform:rotate(-18deg) scaleX(.77);
+  background:radial-gradient(ellipse at 115% 0%,#704540 0%,transparent 62%);
 }
-main .afb-early-stage::after{
-  content:"";
-  position:absolute;
-  z-index:-1;
-  pointer-events:none;
-  width:clamp(235px,34vw,485px);
-  aspect-ratio:1;
-  top:-26%;
-  right:-7%;
-  border:1px solid rgba(85,46,43,.13);
-  border-radius:50%;
-  transform:rotate(-18deg) scaleX(.77);
-}
-main .afb-early-stage .afb-early-stage-inner {
-  display:grid;
-  grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
-  align-items:center;
-  gap:clamp(28px,5.5vw,96px);
-  background:transparent;
-  padding:0;
-  border:0;
-  max-width:none;
-}
-main .afb-early-stage .afb-early-stage-heading{
-  min-width:0;
-}
-main .afb-early-stage .afb-early-stage-kicker{
+main .afb-origin .afb-origin-top{
   display:flex;
   align-items:center;
-  gap:13px;
-  margin:0 0 clamp(21px,3vw,34px);
-  color:#292121;
-  font:700 11px/1.4 var(--sans);
-  letter-spacing:.14em;
+  justify-content:space-between;
+  gap:18px;
+  border-bottom:1px solid rgba(248,245,240,.3);
+  padding:0 0 17px;
+}
+main .afb-origin .afb-origin-kicker{
+  font:750 11px/1.45 var(--sans);
   text-transform:uppercase;
-}
-main .afb-early-stage .afb-early-stage-kicker::before{
-  content:"";
-  width:39px;
-  height:1px;
-  flex:none;
-  background:#60352E;
-}
-main .afb-early-stage h2{
-  font:400 clamp(44px,5.2vw,78px)/1.04 var(--serif);
-  letter-spacing:-.052em;
-  text-wrap:balance;
-  color:#111111;
+  letter-spacing:.14em;
+  color:#F1C9BF;
   margin:0;
-  max-width:15ch;
 }
-main .afb-early-stage h2 em{
-  display:block;
-  font-style:italic;
+main .afb-origin .afb-origin-art{width:93px;height:53px;flex:none;display:block}
+main .afb-origin .afb-origin-title{
+  font:400 clamp(36px,4.2vw,61px)/1.07 var(--serif)!important;
+  letter-spacing:-.04em!important;
+  text-wrap:balance;
+  color:#FBF7F1!important;
+  margin:0!important;
+  max-width:100%;
+  overflow-wrap:normal;
+}
+main .afb-origin .afb-origin-title strong{
+  color:#F1C9BF;
   font-weight:400;
-  color:#69372F;
 }
-main .afb-early-stage .afb-early-stage-copy{
-  position:relative;
-  padding:8px 0 8px clamp(22px,2.5vw,35px);
-  border-left:1px solid rgba(85,46,43,.52);
-  max-width:540px;
+main .afb-origin .afb-origin-tagline{
+  font:500 14px/1.55 var(--sans);
+  color:#F1C9BF;
+  margin:0;
+  display:flex;
+  align-items:center;
+  gap:10px;
 }
-main .afb-early-stage .afb-early-stage-copy p{
-  color:#2F2827;
-  font:400 clamp(15px,1.24vw,17px)/1.67 var(--sans);
-  max-width:55ch;
-  margin:0 0 16px;
+main .afb-origin .afb-origin-tagline::before{
+  content:"";
+  display:block;
+  width:18px;height:18px;
+  border:1px solid #F1C9BF;
+  border-radius:50%;
+  box-shadow:inset 0 0 0 4px #452724,inset 0 0 0 5px #F1C9BF;
+  flex:none;
 }
-main .afb-early-stage .afb-early-stage-copy .afb-early-stage-intro{
-  color:#111111;
-  font-weight:600;
-  font-size:clamp(18px,1.75vw,23px);
-  line-height:1.45;
-  letter-spacing:-.016em;
-  margin-bottom:19px;
+main .afb-origin .afb-origin-body{
+  padding:clamp(30px,4vw,56px);
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
 }
-main .afb-early-stage .afb-early-stage-copy .afb-early-stage-note{
-  border-top:1px solid rgba(85,46,43,.38);
-  padding-top:16px;
-  margin:22px 0 0;
-  font-size:13px;
-  line-height:1.57;
-  color:#3B2E2B;
+main .afb-origin .afb-origin-body p{
+  font:400 clamp(16px,1.35vw,18px)/1.65 var(--sans)!important;
+  color:#312625!important;
+  margin:0 0 17px!important;
+  max-width:56ch;
 }
-@media screen and (max-width:900px){
-  main .afb-early-stage .afb-early-stage-inner{
-    grid-template-columns:1fr;
-    gap:32px;
-  }
-  main .afb-early-stage .afb-early-stage-copy{
-    padding:0;
-    border-left:0;
-  }
+main .afb-origin .afb-origin-body .afb-origin-claim{
+  font:400 clamp(25px,2.7vw,37px)/1.14 var(--serif)!important;
+  letter-spacing:-.025em;
+  color:#452724!important;
+  max-width:24ch;
+  margin:0 0 21px!important;
 }
-@media screen and (max-width:640px){
-  main .afb-early-stage{padding:49px 0 51px!important}
-  main .afb-early-stage::before{
-    width:280px;
-    top:-120px;
-    right:-178px;
-    opacity:.6;
+main .afb-origin .afb-origin-body .afb-origin-claim em{
+  font-style:italic;
+  color:#753D38;
+}
+main .afb-origin .afb-origin-body .afb-origin-pull{
+  padding:16px 0 16px 17px;
+  border-left:3px solid #9E6158;
+  margin:4px 0 23px!important;
+  font-weight:650!important;
+  color:#452724!important;
+}
+main .afb-origin .afb-origin-link{
+  display:inline-flex!important;
+  justify-content:space-between;
+  align-items:center;
+  gap:18px;
+  min-height:50px;
+  padding:13px 19px;
+  border:1px solid #452724;
+  background:#452724;
+  color:#FBF7F1!important;
+  font:700 14px/1.35 var(--sans);
+  border-radius:2px;
+  text-decoration:none!important;
+}
+main .afb-origin .afb-origin-link span{font-size:20px;line-height:1}
+main .afb-origin .afb-origin-link:hover{background:#69372F}
+main .afb-origin .afb-origin-link:focus-visible{outline:3px solid #9E6158;outline-offset:3px}
+main .afb-origin .afb-origin-body .afb-origin-note{
+  font:400 12px/1.5 var(--sans)!important;
+  color:#554844!important;
+  margin:13px 0 0!important;
+}
+@media(min-width:751px) and (max-width:970px){
+  main .afb-origin .afb-origin-head,main .afb-origin .afb-origin-body{padding:29px}
+  main .afb-origin .afb-origin-title{font-size:clamp(32px,4.4vw,44px)!important}
+}
+@media(max-width:750px){
+  main #la-tua-attivita.afb-origin{padding:34px 0!important}
+  main .afb-origin .afb-origin-shell{
+    width:calc(100% - 28px);
+    grid-template-columns:minmax(0,1fr);
+    border-radius:3px 28px 3px 3px;
   }
-  main .afb-early-stage::after{display:none}
-  main .afb-early-stage .afb-early-stage-inner{
-    gap:25px;
+  main .afb-origin .afb-origin-head{padding:25px 24px 27px;gap:21px}
+  main .afb-origin .afb-origin-top{padding-bottom:12px}
+  main .afb-origin .afb-origin-kicker{font-size:10px;letter-spacing:.11em}
+  main .afb-origin .afb-origin-art{width:66px;height:38px}
+  main .afb-origin .afb-origin-title{
+    font:400 clamp(30px,8.25vw,43px)/1.09 var(--serif)!important;
+    letter-spacing:-.035em!important;
+    text-wrap:balance;
   }
-  main .afb-early-stage .afb-early-stage-kicker{
-    font-size:10px;
-    margin-bottom:18px;
-    gap:10px;
-  }
-  main .afb-early-stage .afb-early-stage-kicker::before{width:29px}
-  main .afb-early-stage h2{
-    font-size:clamp(39px,10.6vw,48px);
-    line-height:1.07;
-    letter-spacing:-.047em;
-    max-width:14ch;
-  }
-  main .afb-early-stage .afb-early-stage-copy{
-    padding-top:22px;
-    border-top:1px solid rgba(85,46,43,.48);
-    max-width:none;
-  }
-  main .afb-early-stage .afb-early-stage-copy p{
-    font-size:15px;
-    line-height:1.62;
-    margin-bottom:14px;
-  }
-  main .afb-early-stage .afb-early-stage-copy .afb-early-stage-intro{
-    font-size:19px;
-    line-height:1.43;
-    margin-bottom:16px;
-  }
-  main .afb-early-stage .afb-early-stage-copy .afb-early-stage-note{
-    font-size:12px;
-    line-height:1.56;
-    margin-top:17px;
-    padding-top:14px;
-  }
+  main .afb-origin .afb-origin-tagline{font-size:12px}
+  main .afb-origin .afb-origin-body{padding:27px 24px 26px}
+  main .afb-origin .afb-origin-body p{font-size:16px!important;line-height:1.6!important;margin-bottom:16px!important}
+  main .afb-origin .afb-origin-body .afb-origin-claim{font-size:30px!important;line-height:1.15!important;margin-bottom:17px!important}
+  main .afb-origin .afb-origin-body .afb-origin-pull{font-size:16px!important;line-height:1.5!important;margin:3px 0 21px!important;padding:12px 0 12px 14px}
+  main .afb-origin .afb-origin-link{width:100%}
+  main .afb-origin .afb-origin-body .afb-origin-note{font-size:12px!important;line-height:1.5!important;margin:12px 0 0!important}
+}
+@media(max-width:359px){
+  main .afb-origin .afb-origin-head,main .afb-origin .afb-origin-body{padding-inline:19px}
+  main .afb-origin .afb-origin-title{font-size:29px!important}
+  main .afb-origin .afb-origin-body .afb-origin-claim{font-size:27px!important}
 }
 
 /* Astro for Business: high-contrast historical manifesto; all viewport widths. */
@@ -1128,14 +1132,6 @@ main .afb-program-mobile-action{display:none}
     outline:3px solid #8E4B3E;
     outline-offset:3px;
   }
-  /* A rose editorial interlude, not a second oversized hero. */
-  main .afb-early-stage{padding:41px 0 45px!important}
-  main .afb-early-stage h2{
-    font-size:clamp(34px,9.5vw,42px)!important;
-    line-height:1.11!important;
-  }
-  main .afb-early-stage .afb-early-stage-inner{gap:20px!important}
-  main .afb-early-stage .afb-early-stage-copy{padding-top:18px!important}
   /* Sources remain available through the native disclosure. */
   main .afb-history .afb-history-story > p{
     line-height:1.57!important;
@@ -1347,20 +1343,26 @@ body .footer .brand--footer .brand-logo{
   <a class="button button-primary" href="prenota-call-business.html"><span class="afb-call-label-desktop">Richiedi una call conoscitiva</span><span class="afb-call-label-mobile">Candidati<span class="afb-call-mobile-context"> per una call conoscitiva</span></span> <span aria-hidden="true">↗</span></a>
 </div>
 </section>
-<section class="afb-early-stage" id="la-tua-attivita" aria-labelledby="afb-early-stage-title">
-  <div class="container">
-    <div class="afb-early-stage-inner">
-      <div class="afb-early-stage-heading">
-        <span class="afb-early-stage-kicker">Astrologia elettiva · Per chi sta iniziando</span>
-        <h2 id="afb-early-stage-title">Anche il tuo progetto ha un tema natale. <em>Puoi sceglierne il momento.</em></h2>
+<section class="afb-origin" id="la-tua-attivita" aria-labelledby="afb-early-stage-title">
+  <div class="afb-origin-shell">
+    <div class="afb-origin-head">
+      <div class="afb-origin-top">
+        <p class="afb-origin-kicker">Astrologia elettiva / Nuovi inizi</p>
+        <svg class="afb-origin-art" viewBox="0 0 100 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <g stroke="#F1C9BF" stroke-width=".85"><circle cx="51" cy="29" r="24"/><circle cx="51" cy="29" r="15" stroke-dasharray="2 4"/><ellipse cx="51" cy="29" rx="43" ry="15" transform="rotate(-25 51 29)"/><path d="M51 0v58M8 29h86" opacity=".6"/></g>
+          <circle cx="51" cy="29" r="3" fill="#FBF7F1"/><circle cx="80" cy="13" r="3" fill="#F1C9BF"/><circle cx="28" cy="45" r="2" fill="#FBF7F1"/><path d="M85 4v7m-3.5-3.5h7" stroke="#FBF7F1" stroke-width=".9"/>
+        </svg>
       </div>
-      <div class="afb-early-stage-copy">
-        <p class="afb-early-stage-intro">Nella visione astrologica, l’apertura di una partita IVA o il lancio di un progetto hanno un valore simbolico profondo, proprio come il momento della nostra nascita.</p>
-        <p>Se il giorno e l’ora in cui veniamo al mondo non sono una scelta che compiamo coscientemente, il momento in cui diamo vita a qualcosa di nostro può esserlo.</p>
-        <p>Attraverso l’astrologia elettiva possiamo osservare i movimenti del cielo, individuare gli aspetti più armonici rispetto all’intento del progetto e riconoscere quelli più sfidanti, scegliendo tra le date realmente possibili.</p>
-        <p><strong>Conoscere la carta di nascita del proprio business significa avere una mappa a cui tornare nel tempo.</strong> Sceglierne consapevolmente l’inizio è un modo per dare valore a ciò che desideri costruire, prima ancora che prenda forma.</p>
-        <p class="afb-early-stage-note">Una prospettiva da affiancare alle valutazioni economiche, fiscali e organizzative, senza promesse di successo. Se stai preparando un nuovo inizio, <a href="mailto:astrosonico.frasonica@gmail.com?subject=Il%20cielo%20del%20mio%20progetto" style="text-decoration:underline;text-underline-offset:3px;color:inherit;font-weight:650">scrivimi</a>.</p>
-      </div>
+      <h2 class="afb-origin-title" id="afb-early-stage-title">Stai aprendo la <strong>P. IVA</strong>, desideri avviare un <strong>nuovo progetto</strong> o fare un lancio importante?</h2>
+      <p class="afb-origin-tagline">Il momento in cui scegli di cominciare</p>
+    </div>
+    <div class="afb-origin-body">
+      <p class="afb-origin-claim">Anche il tuo business ha una carta di nascita. <em>Puoi sceglierne il momento.</em></p>
+      <p>Se non possiamo scegliere consapevolmente quando veniamo al mondo, possiamo farlo quando diamo vita a qualcosa di nostro.</p>
+      <p>Attraverso l’astrologia elettiva osserviamo i movimenti del cielo e confrontiamo le date possibili, distinguendo gli aspetti simbolicamente più favorevoli al tuo intento da quelli più sfidanti.</p>
+      <p class="afb-origin-pull">Conoscere la carta di nascita del tuo business significa avere una mappa a cui tornare durante la sua crescita. Puoi cominciare a costruirla fin dal primo giorno.</p>
+      <a class="afb-origin-link" href="mailto:astrosonico.frasonica@gmail.com?subject=Il%20cielo%20del%20mio%20progetto">Parliamo del tuo progetto <span aria-hidden="true">↗</span></a>
+      <p class="afb-origin-note">Una prospettiva da affiancare alle valutazioni economiche, fiscali e organizzative, senza promesse di successo.</p>
     </div>
   </div>
 </section>
