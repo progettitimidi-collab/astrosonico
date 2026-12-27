@@ -589,30 +589,48 @@ main .afb-origin .afb-origin-head::after{
   main .afb-origin .afb-origin-art,main .afb-origin .afb-origin-head::after{transform:none!important}
 }
 
-/* Mobile: motion follows the scroll position itself (including iOS Safari).
-   No animation is required to read the content; reduced motion remains static. */
+/* Mobile scroll reveals. Timed entrance animations are deliberately visible
+   even after the touch scroll ends, rather than disappearing into the scroll. */
 @media(max-width:750px) and (prefers-reduced-motion:no-preference){
-  main .afb-origin.origin-scroll-active .afb-origin-word,
-  main .afb-origin.origin-scroll-active [data-origin-reveal]:not(.afb-origin-title){
-    animation:none!important;
-    opacity:var(--origin-opacity,1)!important;
-    transform:translate3d(0,var(--origin-y,0px),0)!important;
+  main #la-tua-attivita .afb-origin-shell.origin-box-inview{
+    animation:origin-mobile-panel .78s cubic-bezier(.2,.72,.24,1) both!important;
   }
-  main .afb-origin.origin-scroll-active .afb-origin-title strong{
-    background:linear-gradient(#F7F4EF,#F7F4EF) left 75% / var(--origin-highlight,100%) 90% no-repeat;
+  main #la-tua-attivita .afb-origin-title.origin-mobile-seen .afb-origin-word{
+    animation:origin-mobile-word .86s cubic-bezier(.16,.78,.26,1) calc(var(--origin-i,0)*38ms) both!important;
   }
-  main .afb-origin.origin-scroll-active .afb-origin-head::after{
-    transform:translate3d(0,var(--origin-drift,0px),0) rotate(var(--origin-orbit,0deg));
+  main #la-tua-attivita [data-origin-reveal]:not(.afb-origin-title).origin-mobile-seen{
+    animation:origin-mobile-copy .83s cubic-bezier(.18,.75,.22,1) both!important;
   }
-  main .afb-origin .afb-origin-art{width:85px;height:49px}
-  main .afb-origin .afb-origin-head::after{
+  main #la-tua-attivita .afb-origin-link:focus-visible{
+    animation:none!important;opacity:1!important;transform:none!important;
+  }
+  main #la-tua-attivita .afb-origin-art{width:85px;height:49px}
+  main #la-tua-attivita .afb-origin-shell.origin-box-inview .afb-origin-art{
+    animation:origin-mobile-orbit 1.8s cubic-bezier(.18,.7,.25,1) backwards!important;
+  }
+  main #la-tua-attivita .afb-origin-head::after{
     width:320px;right:-170px;bottom:-165px;
     box-shadow:0 0 0 27px rgba(247,244,239,.45),0 0 0 58px rgba(142,75,62,.1);
+    transform:translate3d(0,var(--origin-drift,0px),0) rotate(var(--origin-orbit,0deg));
   }
-  main .afb-origin.origin-scroll-active .afb-origin-link:focus-visible{
-    opacity:1!important;transform:none!important;
+  @keyframes origin-mobile-panel{
+    from{transform:translate3d(0,32px,0) scale(.985);opacity:.68}
+    to{transform:translate3d(0,0,0) scale(1);opacity:1}
+  }
+  @keyframes origin-mobile-word{
+    0%{opacity:.04;transform:translate3d(0,.92em,0)}
+    100%{opacity:1;transform:translate3d(0,0,0)}
+  }
+  @keyframes origin-mobile-copy{
+    from{opacity:.08;transform:translate3d(0,36px,0)}
+    to{opacity:1;transform:translate3d(0,0,0)}
+  }
+  @keyframes origin-mobile-orbit{
+    from{opacity:.18;transform:rotate(-90deg) scale(.7)}
+    to{opacity:1;transform:rotate(var(--origin-orbit,0deg)) scale(1)}
   }
 }
+
 /* Astro for Business: high-contrast historical manifesto; all viewport widths. */
 main .afb-history .afb-manifesto{
   background:#111111!important;
@@ -1441,63 +1459,77 @@ body .footer .brand--footer .brand-logo{
   var section=document.getElementById('la-tua-attivita');
   if(!section||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var mobile=window.matchMedia('(max-width:750px)');
-  var revealEls=Array.prototype.slice.call(section.querySelectorAll('[data-origin-reveal]'));
-  var words=Array.prototype.slice.call(section.querySelectorAll('.afb-origin-word'));
-  var copy=revealEls.filter(function(el){return !el.classList.contains('afb-origin-title');});
-  var heading=section.querySelector('.afb-origin-head');
-  var frame=0, wasMobile=null, io=null, shifts=new WeakMap();
-  function limit(n){return Math.max(0,Math.min(1,n))}
+  var shell=section.querySelector('.afb-origin-shell');
+  var head=section.querySelector('.afb-origin-head');
+  var targets=Array.prototype.slice.call(section.querySelectorAll('[data-origin-reveal]'));
+  var frame=0,mode=null,observer=null;
+  function clamp(n){return Math.max(0,Math.min(1,n))}
+  function visible(el,low,high){
+    var r=el.getBoundingClientRect();
+    var vh=window.visualViewport?window.visualViewport.height:window.innerHeight;
+    return r.top<vh*high&&r.bottom>vh*low;
+  }
+  function armMobile(){
+    var vh=window.visualViewport?window.visualViewport.height:window.innerHeight;
+    var box=shell.getBoundingClientRect();
+    if(visible(head,0,.91))shell.classList.add('origin-box-inview');
+    else if(box.bottom<-60||box.top>vh+90)shell.classList.remove('origin-box-inview');
+    targets.forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(visible(el,.035,.9))el.classList.add('origin-mobile-seen');
+      else if(r.bottom<-65||r.top>vh+95)el.classList.remove('origin-mobile-seen');
+    });
+  }
   function update(){
     frame=0;
     var isMobile=mobile.matches;
-    if(wasMobile!==isMobile){
-      wasMobile=isMobile;
-      section.classList.toggle('origin-scroll-active',isMobile);
-      if(io){io.disconnect();io=null}
-      if(!isMobile&&'IntersectionObserver' in window){
-        io=new IntersectionObserver(function(entries){
-          entries.forEach(function(entry){
-            if(entry.isIntersecting){
-              entry.target.classList.add('origin-inview');
-              io.unobserve(entry.target);
-            }
-          });
-        },{threshold:.12});
-        revealEls.forEach(function(el){io.observe(el)});
-      }
-      words.concat(copy).forEach(function(el){
-        el.style.removeProperty('--origin-y');
-        el.style.removeProperty('--origin-opacity');
-        el.style.removeProperty('--origin-highlight');
-        shifts.delete(el);
+    if(mode!==isMobile){
+      mode=isMobile;
+      if(observer){observer.disconnect();observer=null;}
+      shell.classList.remove('origin-box-inview');
+      targets.forEach(function(el){
+        el.classList.remove('origin-mobile-seen');
         if(isMobile)el.classList.remove('origin-inview');
       });
+      if('IntersectionObserver' in window){
+        observer=new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if(isMobile){
+              if(entry.isIntersecting){
+                if(entry.target===head)shell.classList.add('origin-box-inview');
+                else entry.target.classList.add('origin-mobile-seen');
+              }
+            }else if(entry.isIntersecting){
+              entry.target.classList.add('origin-inview');
+              observer.unobserve(entry.target);
+            }
+          });
+          if(isMobile)armMobile();
+        },{threshold:.08,rootMargin:'0px 0px -9% 0px'});
+        targets.forEach(function(el){observer.observe(el)});
+        if(isMobile)observer.observe(head);
+      }
     }
     var vh=window.visualViewport?window.visualViewport.height:window.innerHeight;
-    var box=section.getBoundingClientRect();
-    if(box.bottom<-180||box.top>vh+180)return;
-    var hero=heading.getBoundingClientRect();
-    var p=limit((vh-hero.top)/(vh+hero.height));
+    var r=section.getBoundingClientRect();
+    if(r.bottom<-180||r.top>vh+180){
+      if(isMobile)armMobile();
+      return;
+    }
+    var hero=head.getBoundingClientRect();
+    var p=clamp((vh-hero.top)/(vh+hero.height));
     section.style.setProperty('--origin-orbit',(-38+158*p).toFixed(2)+'deg');
     section.style.setProperty('--origin-drift',(-36+108*p).toFixed(2)+'px');
-    if(!isMobile)return;
-    var visible=words.concat(copy).map(function(el){
-      var y=el.getBoundingClientRect().top-(shifts.get(el)||0);
-      var k=limit((vh*.97-y)/(vh*.31));
-      var eased=1-Math.pow(1-k,2);
-      return {el:el,progress:eased,y:(1-eased)*(words.indexOf(el)>=0?28:20)};
-    });
-    visible.forEach(function(step){
-      shifts.set(step.el,step.y);
-      step.el.style.setProperty('--origin-y',step.y.toFixed(2)+'px');
-      step.el.style.setProperty('--origin-opacity',(.22+.78*step.progress).toFixed(3));
-      step.el.style.setProperty('--origin-highlight',(100*step.progress).toFixed(1)+'%');
-    });
+    if(isMobile)armMobile();
+    else if(!observer)targets.forEach(function(el){if(visible(el,.02,.94))el.classList.add('origin-inview')});
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(update)}
   window.addEventListener('scroll',schedule,{passive:true});
+  document.addEventListener('scroll',schedule,{passive:true,capture:true});
+  window.addEventListener('touchmove',schedule,{passive:true});
   window.addEventListener('resize',schedule,{passive:true});
   window.addEventListener('pageshow',schedule,{passive:true});
+  window.addEventListener('load',schedule,{once:true});
   if(window.visualViewport){
     window.visualViewport.addEventListener('resize',schedule,{passive:true});
     window.visualViewport.addEventListener('scroll',schedule,{passive:true});
